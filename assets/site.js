@@ -89,6 +89,20 @@
     }
   }
 
+  // Versão de cada app, lida da última release no GitHub. O texto escrito no HTML é o reserva
+  // (sem internet ou com a cota da API esgotada, ele fica).
+  const releaseEls = document.querySelectorAll("[data-release]");
+  const repos = [...new Set([...releaseEls].map((el) => el.dataset.release))];
+  repos.forEach((repo) => {
+    fetch("https://api.github.com/repos/" + repo + "/releases/latest", { headers: { Accept: "application/vnd.github+json" } })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((rel) => {
+        if (!rel || !rel.tag_name) return;
+        releaseEls.forEach((el) => { if (el.dataset.release === repo) el.textContent = rel.tag_name; });
+      })
+      .catch(() => {});
+  });
+
   // Ano do rodapé
   const year = document.querySelector("[data-year]");
   if (year) year.textContent = new Date().getFullYear();
