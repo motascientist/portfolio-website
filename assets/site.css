@@ -296,7 +296,7 @@ p, li, dd { text-wrap: pretty; }
 .hub-hero { padding-top: var(--s-800); }
 .hub-hero-copy { display: grid; gap: var(--s-300); justify-items: start; max-width: 860px; }
 .hub-hero .hero-title { max-width: none; }
-.section.hub-apps { padding-top: var(--s-700); }
+.section.hub-apps { padding-top: var(--s-700); padding-bottom: var(--s-500); }  /* o bloco de orçamento vem logo abaixo, na distância entre dois cartões */
 
 .apps { display: grid; gap: var(--s-500); }
 .app {
